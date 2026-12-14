@@ -1,0 +1,247 @@
+/* Stil angelehnt an Doom. Texturen, Ziffern und Schrift stammen aus Freedoom (BSD-3-Clause, siehe data/FREEDOOM-LICENSE.txt). */
+@font-face { font-family: 'Freedoom HUD'; src: url('../doom/freedoom-hud.woff') format('woff'); font-display: block; }
+:root {
+  --bg: #0e0c0a; --feld: #17130f; --box: #241b13; --linie: #3d3125; --mittel: #8a1c12;
+  --akzent: #e3b23c; --rot: #d22c1c; --text: #ece2cc; --grau: #b3a690; --schatten: #000;
+  --hell: #6d5a44; --dunkel: #070504;
+  --px: 'Freedoom HUD', 'Silkscreen', ui-monospace, monospace;
+  --mono: 'Space Mono', ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); font-family: var(--mono);
+  background: linear-gradient(rgba(10,8,6,.55), rgba(10,8,6,.55)), url('../doom/boden.png') 0 0 / 128px 128px; image-rendering: auto; }
+a { color: var(--akzent); } a:hover { color: var(--text); }
+.px { font-family: var(--px); }
+.px, h1, h2 { -webkit-font-smoothing: none; font-smooth: never; }
+.akzent { color: var(--akzent); }
+.grau { color: var(--grau); }
+.klein { font-size: 20px; margin: 0; }
+
+/* Metall mit Fase, wie die Kanten in Doom */
+.fase { box-shadow: inset 3px 3px 0 var(--hell), inset -3px -3px 0 var(--dunkel), 0 6px 0 rgba(0,0,0,.45); }
+
+.seite { max-width: 1100px; margin: 0 auto; padding: 0 20px 140px; display: flex; flex-direction: column; gap: 64px; }
+.kopf { display: flex; flex-direction: column; gap: 22px; margin: 0 -20px; padding: 72px 40px 40px; min-height: 380px; justify-content: flex-end;
+  background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.92) 95%), url('../doom/hintergrund.png') center 30% / cover;
+  border-bottom: 6px solid #000; image-rendering: pixelated; }
+h1 { margin: 0; font-family: var(--px); font-weight: 400; font-size: clamp(40px, 9vw, 90px); line-height: 1; color: var(--rot);
+  text-shadow: 4px 4px 0 #3a0703, 8px 8px 0 rgba(0,0,0,.6); letter-spacing: 2px; }
+.kopf > .px.klein { color: var(--akzent); }
+h2 { margin: 0; font-family: var(--px); font-size: 30px; font-weight: 400; color: var(--text); display: flex; flex-wrap: wrap; gap: 6px 20px; letter-spacing: 1px;
+  text-shadow: 3px 3px 0 #000; }
+h2 .akzent { color: var(--rot); }
+.text { margin: 0; max-width: 760px; font-size: 16px; line-height: 1.6; color: var(--grau); }
+.kopf .text { font-size: 17px; color: var(--text); }
+.sprung { display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px; }
+.sprung a { text-decoration: none; padding: 12px 18px 10px; background: url('../doom/metall.png') 0 0 / 64px 128px; color: var(--text); font-size: 20px;
+  box-shadow: inset 3px 3px 0 var(--hell), inset -3px -3px 0 var(--dunkel); }
+.sprung a:hover { color: var(--akzent); }
+.status { margin: 0; font-size: 14px; color: var(--akzent); }
+.status.fehler { color: #ff8a70; }
+.hinweis { margin: 0; padding: 12px 16px; border: 3px dashed var(--linie); color: var(--grau); font-size: 14px; }
+
+.level { display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 20px; }
+.level-kopf { display: flex; flex-direction: column; gap: 10px; }
+
+.box { background: linear-gradient(rgba(16,16,16,.80), rgba(16,16,16,.80)), url('../doom/stein.png') 0 0 / 128px 128px;
+  box-shadow: inset 3px 3px 0 #8d8478, inset -3px -3px 0 #121110, 0 6px 0 rgba(0,0,0,.5);
+  padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.aufgabe { background: linear-gradient(rgba(10,10,10,.86), rgba(10,10,10,.86)), url('../doom/stein.png') 0 0 / 128px 128px;
+  border-left: 6px solid var(--rot);
+  box-shadow: inset 3px 3px 0 #8d8478, inset -3px -3px 0 #121110, 0 6px 0 rgba(0,0,0,.5);
+  padding: 22px 26px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.aufgabe > div { display: flex; flex-direction: column; gap: 10px; }
+.aufgabe-titel { margin: 0 0 4px; display: flex; justify-content: space-between; align-items: center; font-size: 26px; color: var(--grau); text-shadow: 2px 2px 0 #000; }
+.aufgabe-titel .px { font-size: 18px; }
+.aufgabe ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.5; text-shadow: 1px 1px 0 #000; }
+.aufgabe li { padding-left: 4px; }
+.aufgabe li::marker { color: var(--akzent); font-weight: 700; }
+
+.gross-bild { width: 100%; aspect-ratio: 1; image-rendering: pixelated; background: #000; display: block;
+  box-shadow: 0 0 0 3px #000, 0 0 0 5px var(--linie); }
+
+.knopf { min-height: 52px; padding: 4px 24px 0; border: 0; background: url('../doom/metall.png') 0 0 / 64px 128px; color: var(--text);
+  font-family: var(--px); font-size: 20px; letter-spacing: 1px; text-shadow: 2px 2px 0 #000;
+  box-shadow: inset 3px 3px 0 var(--hell), inset -3px -3px 0 var(--dunkel), 0 5px 0 #000; cursor: pointer; }
+.knopf:hover:not(:disabled) { color: var(--akzent); }
+.knopf:active:not(:disabled) { transform: translateY(3px); box-shadow: inset 3px 3px 0 var(--dunkel), inset -3px -3px 0 var(--hell), 0 2px 0 #000; }
+.knopf:disabled { opacity: .45; cursor: default; }
+.knopf.hell { background: linear-gradient(#a0261a, #6e140c); color: #fff4d8; min-height: 56px;
+  box-shadow: inset 3px 3px 0 #e0573f, inset -3px -3px 0 #2a0503, 0 5px 0 #000; }
+.knopf.hell:hover:not(:disabled) { background: linear-gradient(#c22e1f, #82180e); color: #fff; }
+
+.umschalter { display: flex; gap: 6px; }
+.umschalter button { min-height: 52px; padding: 4px 24px 0; border: 0; background: url('../doom/metall.png') 0 0 / 64px 128px; color: var(--grau); font-size: 20px; cursor: pointer;
+  box-shadow: inset 3px 3px 0 var(--hell), inset -3px -3px 0 var(--dunkel); text-shadow: 2px 2px 0 #000; }
+.umschalter button.an { background: linear-gradient(#a0261a, #6e140c); color: #fff4d8; box-shadow: inset 3px 3px 0 #e0573f, inset -3px -3px 0 #2a0503; }
+
+.zeile { display: flex; flex-wrap: wrap; gap: 24px; }
+.bilder-box { flex: 1 1 440px; }
+.regler-box { flex: 1 1 440px; }
+.szene-box { flex: 1 1 260px; }
+.szene-box .gross-bild { max-width: 360px; }
+.zukunft-box { flex: 3 1 560px; }
+.zukuenfte { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.zukuenfte figure { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.aktionen .knopf { font-size: 20px; }
+.vergleich { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.vergleich figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.knopfzeile { display: flex; flex-wrap: wrap; gap: 12px; }
+.knopfzeile .knopf { flex: 1 1 auto; font-size: 18px; padding: 4px 14px 0; }
+.regler-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 20px; }
+.zregler { display: grid; grid-template-columns: 46px minmax(0, 1fr) 50px; align-items: center; gap: 10px; }
+.zregler label { font-family: var(--px); font-size: 20px; color: var(--akzent); text-shadow: 2px 2px 0 #000; }
+.zregler label sub { font-size: 14px; }
+.zregler input[type=range] { height: 34px; }
+.zregler output { font-size: 14px; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+.haken { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--grau); cursor: pointer; }
+.haken input { width: 20px; height: 20px; accent-color: var(--rot); margin: 0; }
+.haken[hidden] { display: none; }
+
+.steuerung { flex: 1 1 320px; gap: 14px; }
+.regler-kopf { display: flex; justify-content: space-between; align-items: center; font-size: 20px; color: var(--grau); }
+.regler-kopf > span:not(.ziffern) { font-size: 38px; color: var(--text); }
+input[type=range] { width: 100%; height: 44px; margin: 0; accent-color: var(--rot); }
+.regler-enden { display: flex; justify-content: space-between; font-size: 13px; color: var(--grau); }
+.klein-text { margin: 0; font-size: 14px; color: var(--grau); }
+.mini { margin: 0; font-size: 12px; line-height: 1.5; color: var(--grau); }
+.wert { font-family: var(--px); font-size: 20px; color: var(--text); }
+.kurve-box { flex: 999 1 500px; }
+.kurve { height: 190px; display: flex; align-items: flex-end; gap: 6px; padding: 8px; background: #0b0907; box-shadow: inset 3px 3px 0 var(--dunkel), inset -3px -3px 0 var(--linie); }
+.kurve div { flex: 1; background: linear-gradient(#b5271a, #5e0f08); min-height: 4px; transition: height .25s; box-shadow: inset 2px 0 0 #e0573f; }
+.kurve div.letzte { background: linear-gradient(#f0c64a, #9a6d10); box-shadow: inset 2px 0 0 #fff0a8; }
+
+.tests { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.test { align-items: flex-start; }
+.test .gross-bild { max-width: 360px; }
+.test.echt { box-shadow: inset 3px 3px 0 #e0573f, inset -3px -3px 0 #2a0503, 0 6px 0 rgba(0,0,0,.45); }
+.gross-bild.leer { display: flex; align-items: center; justify-content: center; color: var(--grau); font-size: 14px; padding: 20px; text-align: center; }
+img.gross-bild { object-fit: contain; }
+
+.tabelle-box { overflow-x: auto; }
+table { width: 100%; min-width: 360px; border-collapse: collapse; font-size: 16px; }
+th { text-align: left; font-weight: 400; font-size: 20px; color: var(--akzent); padding: 8px 0; }
+td { padding: 10px 0; border-top: 2px solid var(--linie); }
+td.best { color: var(--akzent); font-weight: 700; }
+.leer-zeile { color: var(--grau); }
+
+.fuss { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--grau); }
+.fuss p { margin: 0; }
+
+/* Statusleiste unten, wie in Doom */
+.hud { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; border-top: 4px solid #000;
+  background: url('../doom/stein.png') 0 0 / 128px 128px; box-shadow: inset 0 3px 0 #8d8478; }
+.hud-innen { max-width: 1100px; margin: 0 auto; padding: 10px 20px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; text-align: center; }
+.hud p { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 4px 4px; background: rgba(20,18,16,.55);
+  box-shadow: inset 3px 3px 0 #1a1814, inset -3px -3px 0 #a39a8c; }
+.hud span:first-child { font-size: 20px; color: #e8dfcf; text-shadow: 2px 2px 0 #000; order: 2; }
+.hud span:last-child { font-size: 22px; color: var(--rot); }
+
+/* Ziffern aus der Doom-Statusleiste (doom.js) */
+.ziffern { display: inline-flex; align-items: flex-end; gap: 0; line-height: 0; vertical-align: middle; }
+.ziffern img { height: 32px; width: auto; image-rendering: pixelated; }
+.ziffern img.komma { height: 14px; margin: 0 2px 0 1px; }
+.ziffern.gross img { height: 48px; } .ziffern.gross img.komma { height: 21px; }
+.versteckt { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .regler-raster { grid-template-columns: minmax(0, 1fr); }
+  .zukuenfte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .aufgabe ol { font-size: 15px; }
+  .ziffern img { height: 24px; } .ziffern img.komma { height: 10px; }
+  .hud span:first-child { font-size: 10px; }
+}
+
+/* Auswahlfragen (quiz.js) */
+.quiz { display: flex; flex-direction: column; gap: 8px; }
+.fragen { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px 28px; align-items: start; }
+.frage { margin: 0; font-size: 16px; line-height: 1.5; text-shadow: 1px 1px 0 #000; }
+.frage .nr { color: var(--akzent); font-weight: 700; }
+.optionen { display: flex; flex-direction: column; gap: 6px; }
+.option { width: 100%; text-align: left; padding: 10px 14px; border: 0; cursor: pointer; font-family: var(--mono); font-size: 14px; line-height: 1.45; color: var(--text);
+  background: rgba(11, 9, 7, .82); box-shadow: inset 2px 2px 0 var(--dunkel), inset -2px -2px 0 var(--linie); }
+.option:hover:not(:disabled) { color: var(--akzent); box-shadow: inset 2px 2px 0 var(--dunkel), inset -2px -2px 0 var(--akzent); }
+.option:disabled { cursor: default; }
+.option.falsch { color: #8f8577; text-decoration: line-through; box-shadow: inset 2px 2px 0 var(--dunkel), inset -2px -2px 0 #6e140c; }
+.option.richtig { color: #1a1206; background: linear-gradient(#f0c64a, #b8871c); box-shadow: inset 2px 2px 0 #fff0a8, inset -2px -2px 0 #6b4a08; text-shadow: none; }
+.quiz.geloest .option:not(.richtig) { opacity: .55; }
+.rueckmeldung { margin: 0; font-size: 14px; line-height: 1.5; min-height: 0; text-shadow: 1px 1px 0 #000; }
+.rueckmeldung:empty { display: none; }
+.rueckmeldung.gut { color: var(--akzent); }
+.rueckmeldung.schlecht { color: #ff8a70; }
+
+
+/* Große Menüschrift aus Freedoom (bigfont.js) */
+.big { font-size: 40px; line-height: 1; }
+.big-bild { display: block; height: 1em; width: auto; max-width: 100%; image-rendering: pixelated; filter: drop-shadow(.06em .06em 0 #000); }
+h1.big { font-size: clamp(56px, 10vw, 112px); text-shadow: none; }
+h2.big { font-size: clamp(28px, 4.2vw, 46px); text-shadow: none; display: block; }
+.aufgabe-titel .big { font-size: 28px; }
+.fragen-box .aufgabe-titel { margin-bottom: 6px; }
+
+/* Totenkopf-Zeiger wie im Doom-Menü */
+@keyframes skull { 0%, 49% { background-image: url('../doom/skull1.png'); } 50%, 100% { background-image: url('../doom/skull2.png'); } }
+.option { position: relative; padding-left: 46px; }
+.option::before, .sprung a::before { content: ''; position: absolute; left: 10px; top: 50%; width: 25px; height: 24px; margin-top: -12px;
+  background: url('../doom/skull1.png') center / contain no-repeat; image-rendering: pixelated; opacity: 0; }
+.option:hover:not(:disabled)::before, .option:focus-visible::before, .sprung a:hover::before, .sprung a:focus-visible::before { opacity: 1; animation: skull .5s steps(1) infinite; }
+.option.richtig::before { opacity: 1; background-image: url('../doom/skull1.png'); filter: brightness(.25); }
+.sprung a { position: relative; padding-left: 44px; }
+
+/* Gesicht in der Statusleiste */
+.hud-innen { grid-template-columns: repeat(2, minmax(0, 1fr)) auto repeat(2, minmax(0, 1fr)); }
+.hud .gesicht-feld { justify-content: center; padding: 4px 14px; background: #000; }
+.hud .gesicht-feld img { height: 58px; width: auto; image-rendering: pixelated; }
+@media (max-width: 640px) { .hud .gesicht-feld img { height: 40px; } .big { font-size: 30px; } }
+
+
+/* Menü wie in Doom: schwarzer Grund, große rote Einträge, Totenkopf als Zeiger */
+.menue { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; padding: 40px 0 60px; }
+.menue h1.big { font-size: clamp(56px, 11vw, 128px); }
+.menue-unter { margin: 0; color: var(--grau); font-size: 15px; letter-spacing: .5px; }
+.menue-liste { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: 30px; }
+.menue-punkt { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 4px 0 4px 64px; text-decoration: none; outline: none; }
+.menue-punkt .big { font-size: clamp(34px, 5vw, 54px); }
+.menue-info { font-size: 14px; color: var(--grau); padding-left: 4px; }
+.menue-punkt::before { content: ''; position: absolute; left: 0; top: 4px; width: 42px; height: 40px; background: url('../doom/skull1.png') center / contain no-repeat; image-rendering: pixelated; opacity: 0; }
+.menue-punkt:hover::before, .menue-punkt:focus::before { opacity: 1; animation: skull .5s steps(1) infinite; }
+.menue-punkt:hover .menue-info, .menue-punkt:focus .menue-info { color: var(--text); }
+.menue .status { margin-top: 26px; }
+.menue-tasten { margin: 0; font-size: 14px; color: #6f665a; }
+/* Hintergründe: roter Himmel im Menü, brauner Himmel in den Leveln (beide aus Freedoom) */
+body:not(.im-level) { background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.78)), url('../doom/himmel-rot.png') center / cover fixed #000; image-rendering: pixelated; }
+body.im-level { background: linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,.82)), url('../doom/himmel-braun.png') center / cover fixed #000; image-rendering: pixelated; }
+body .seite, body .hud { image-rendering: auto; }
+
+/* Leiste oben im Level */
+.leiste { position: sticky; top: 0; z-index: 11; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 -20px; padding: 10px 20px; background: url('../doom/stein.png') 0 0 / 128px 128px; border-bottom: 4px solid #000; box-shadow: inset 0 -3px 0 #121110, inset 0 3px 0 #8d8478; }
+.leiste a { text-decoration: none; padding: 10px 16px 8px; font-size: 18px; color: #e8dfcf; text-shadow: 2px 2px 0 #000; background: rgba(20,18,16,.55); box-shadow: inset 3px 3px 0 #1a1814, inset -3px -3px 0 #a39a8c; }
+.leiste a:hover { color: var(--akzent); }
+.leiste a.an { color: var(--rot); background: #000; }
+.leiste .leiste-zurueck { margin-right: auto; }
+.seite:has(.leiste:not([hidden])) { gap: 40px; }
+.weiter { align-self: flex-end; display: inline-flex; align-items: center; text-decoration: none; padding: 6px 28px 0; }
+.level[hidden], .menue[hidden], .leiste[hidden], .hud[hidden], .fuss[hidden] { display: none; }
+
+
+/* Zwischenbildschirm nach einem Level (intermission.js), wie in Doom */
+.wi { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 30px;
+  background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.6)), url('../doom/wi-hintergrund.png') center / cover #000; image-rendering: pixelated; animation: wi-ein .35s steps(4); }
+@keyframes wi-ein { from { opacity: 0; } to { opacity: 1; } }
+.wi img { image-rendering: pixelated; filter: drop-shadow(3px 3px 0 #000); }
+.wi-kopf { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.wi-titel { font-size: clamp(40px, 7vw, 80px); margin: 0; }
+.wi-finished { height: clamp(36px, 5vw, 60px); }
+.wi-tabelle { display: grid; gap: 18px; min-width: min(640px, 90vw); }
+.wi-zeile { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+.wi-label { font-size: clamp(30px, 4vw, 48px); }
+.wi-label-bild { height: clamp(36px, 5vw, 60px); }
+.wi-wert { display: inline-flex; align-items: flex-end; min-height: 60px; }
+.wi-wert img { height: clamp(36px, 5vw, 60px); }
+.wi-wert img.dp { height: clamp(36px, 5vw, 60px); }
+.wi-fuss { display: flex; flex-direction: column; align-items: center; gap: 14px; opacity: 0; transition: opacity .3s steps(3); }
+.wi-fuss.da { opacity: 1; }
+.wi-entering { height: clamp(36px, 5vw, 60px); }
+.wi-naechstes { margin: 0; font-size: clamp(40px, 6vw, 72px); }
+.wi-knoepfe { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 18px; }
+.wi-knoepfe a { text-decoration: none; display: inline-flex; align-items: center; }

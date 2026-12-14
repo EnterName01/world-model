@@ -1,0 +1,181 @@
+{
+  "beispielwerte": false,
+  "hinweis": "Vorab gemessen: ein bei diesem τ im Traum trainiertes C, getestet in 20 Runden im echten VizDoom (max. 300 Zeitschritte).",
+  "max_schritte": 300,
+  "stufen": [
+    {
+      "tau": 0.1,
+      "traum": 241,
+      "echt": 142,
+      "video": "data/videos/tau_0.10.gif"
+    },
+    {
+      "tau": 0.15,
+      "traum": 274,
+      "echt": 184,
+      "video": "data/videos/tau_0.15.gif"
+    },
+    {
+      "tau": 0.2,
+      "traum": 266,
+      "echt": 165,
+      "video": "data/videos/tau_0.20.gif"
+    },
+    {
+      "tau": 0.25,
+      "traum": 239,
+      "echt": 164,
+      "video": "data/videos/tau_0.25.gif"
+    },
+    {
+      "tau": 0.3,
+      "traum": 271,
+      "echt": 137,
+      "video": "data/videos/tau_0.30.gif"
+    },
+    {
+      "tau": 0.35,
+      "traum": 286,
+      "echt": 192,
+      "video": "data/videos/tau_0.35.gif"
+    },
+    {
+      "tau": 0.4,
+      "traum": 155,
+      "echt": 92,
+      "video": "data/videos/tau_0.40.gif"
+    },
+    {
+      "tau": 0.45,
+      "traum": 258,
+      "echt": 136,
+      "video": "data/videos/tau_0.45.gif"
+    },
+    {
+      "tau": 0.5,
+      "traum": 163,
+      "echt": 166,
+      "video": "data/videos/tau_0.50.gif"
+    },
+    {
+      "tau": 0.55,
+      "traum": 261,
+      "echt": 146,
+      "video": "data/videos/tau_0.55.gif"
+    },
+    {
+      "tau": 0.6,
+      "traum": 287,
+      "echt": 175,
+      "video": "data/videos/tau_0.60.gif"
+    },
+    {
+      "tau": 0.65,
+      "traum": 223,
+      "echt": 151,
+      "video": "data/videos/tau_0.65.gif"
+    },
+    {
+      "tau": 0.7,
+      "traum": 247,
+      "echt": 207,
+      "video": "data/videos/tau_0.70.gif"
+    },
+    {
+      "tau": 0.75,
+      "traum": 235,
+      "echt": 193,
+      "video": "data/videos/tau_0.75.gif"
+    },
+    {
+      "tau": 0.8,
+      "traum": 216,
+      "echt": 187,
+      "video": "data/videos/tau_0.80.gif"
+    },
+    {
+      "tau": 0.85,
+      "traum": 143,
+      "echt": 108,
+      "video": "data/videos/tau_0.85.gif"
+    },
+    {
+      "tau": 0.9,
+      "traum": 223,
+      "echt": 177,
+      "video": "data/videos/tau_0.90.gif"
+    },
+    {
+      "tau": 0.95,
+      "traum": 162,
+      "echt": 107,
+      "video": "data/videos/tau_0.95.gif"
+    },
+    {
+      "tau": 1.0,
+      "traum": 243,
+      "echt": 148,
+      "video": "data/videos/tau_1.00.gif"
+    },
+    {
+      "tau": 1.05,
+      "traum": 245,
+      "echt": 139,
+      "video": "data/videos/tau_1.05.gif"
+    },
+    {
+      "tau": 1.1,
+      "traum": 193,
+      "echt": 175,
+      "video": "data/videos/tau_1.10.gif"
+    },
+    {
+      "tau": 1.15,
+      "traum": 60,
+      "echt": 69,
+      "video": "data/videos/tau_1.15.gif"
+    },
+    {
+      "tau": 1.2,
+      "traum": 156,
+      "echt": 141,
+      "video": "data/videos/tau_1.20.gif"
+    },
+    {
+      "tau": 1.25,
+      "traum": 222,
+      "echt": 176,
+      "video": "data/videos/tau_1.25.gif"
+    },
+    {
+      "tau": 1.3,
+      "traum": 103,
+      "echt": 95,
+      "video": "data/videos/tau_1.30.gif"
+    },
+    {
+      "tau": 1.35,
+      "traum": 55,
+      "echt": 57,
+      "video": "data/videos/tau_1.35.gif"
+    },
+    {
+      "tau": 1.4,
+      "traum": 118,
+      "echt": 109,
+      "video": "data/videos/tau_1.40.gif"
+    },
+    {
+      "tau": 1.45,
+      "traum": 155,
+      "echt": 211,
+      "video": "data/videos/tau_1.45.gif"
+    },
+    {
+      "tau": 1.5,
+      "traum": 158,
+      "echt": 172,
+      "video": "data/videos/tau_1.50.gif"
+    }
+  ]
+}

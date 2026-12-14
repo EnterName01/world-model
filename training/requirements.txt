@@ -1,0 +1,5 @@
+vizdoom>=1.2.3
+torch>=2.2
+numpy
+pillow
+onnx

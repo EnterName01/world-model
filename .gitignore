@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# World-Model-Training (groß, nicht ins Repository)
+training/daten/
+training/checkpoints/
+training/.venv/
+*.pt
+.DS_Store
+_vizdoom.ini
+.idea/

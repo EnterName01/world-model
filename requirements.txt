@@ -1,0 +1,6 @@
+# Für start.py: die Übung lokal mit echtem VizDoom (Python 3.10 bis 3.12 empfohlen).
+# Das Training hat eigene Pakete in training/requirements.txt.
+vizdoom>=1.2.4
+onnxruntime
+numpy
+pillow
