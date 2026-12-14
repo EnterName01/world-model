@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Model Workshop</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="seite">
+
+<header class="kopf">
+  <p class="kicker">MICRO DEEP DIVE · WORLD MODELS · WORKSHOP</p>
+  <h1>Unser eigenes Mini-World-Model</h1>
+  <p class="lead">Ein kleines World Model nach Ha &amp; Schmidhuber, trainiert auf VizDoom „Take Cover“: Monster schießen Feuerbälle, der Agent weicht nach links oder rechts aus. Jedes Bild hat 64 × 64 Pixel. Ihr bearbeitet drei Aufgaben, jeweils zu zweit.</p>
+  <nav class="sprung" aria-label="Aufgaben">
+    <a href="#a1">1 · V komprimiert</a>
+    <a href="#a2">2 · Weniger z</a>
+    <a href="#a3">3 · C im Traum trainieren</a>
+  </nav>
+  <p id="status" class="status" role="status">Modelle werden geladen …</p>
+  <p id="demo-hinweis" class="hinweis" hidden></p>
+</header>
+
+<!-- ============ Aufgabe 1 ============ -->
+<section id="a1" class="aufgabe">
+  <div class="aufgabe-kopf">
+    <div>
+      <p class="kicker">Aufgabe 1 · ca. 4 Minuten</p>
+      <h2>V macht aus jedem Bild einen latenten Vektor z</h2>
+    </div>
+    <button id="neue-bilder" class="knopf" type="button" disabled>Neue Bilder</button>
+  </div>
+  <div class="feld">
+    <p class="beschriftung">Original</p>
+    <div id="a1-original" class="bildreihe"></div>
+    <p class="beschriftung">Rekonstruktion aus dem latenten Vektor z (32 Dimensionen)</p>
+    <div id="a1-rekon" class="bildreihe"></div>
+    <div class="z-bereich">
+      <p class="beschriftung">Latenter Vektor z des ersten Bildes: aus 64 × 64 × 3 = 12.288 Pixelwerten werden 32 Dimensionen (angezeigt ist der Mittelwert μ)</p>
+      <div id="a1-z" class="z-raster"></div>
+    </div>
+  </div>
+  <div class="fragen">
+    <p class="kicker">Eure Fragen</p>
+    <p>Was ist in der Rekonstruktion gleich geblieben, was ist verloren gegangen?</p>
+    <p>Aus 12.288 Pixelwerten werden 32 Dimensionen. Warum reicht das trotzdem?</p>
+  </div>
+</section>
+
+<!-- ============ Aufgabe 2 ============ -->
+<section id="a2" class="aufgabe">
+  <div class="aufgabe-kopf">
+    <div>
+      <p class="kicker">Aufgabe 2 · ca. 4 Minuten</p>
+      <h2>Was passiert, wenn z zu klein ist?</h2>
+    </div>
+    <div class="umschalter" role="group" aria-label="Größe von z">
+      <button id="z32" type="button" class="an" aria-pressed="true">z = 32</button>
+      <button id="z4" type="button" aria-pressed="false">z = 4</button>
+    </div>
+  </div>
+  <div class="feld">
+    <p class="beschriftung">Original</p>
+    <div id="a2-original" class="bildreihe"></div>
+    <p class="beschriftung">Rekonstruktion mit z = <span id="a2-zgroesse">32</span></p>
+    <div id="a2-rekon" class="bildreihe"></div>
+  </div>
+  <div class="fragen">
+    <p class="kicker">Eure Fragen</p>
+    <p>Was fehlt bei z = 4 im Vergleich zu z = 32?</p>
+    <p>Könnte ein Controller mit z = 4 noch Feuerbällen ausweichen?</p>
+  </div>
+</section>
+
+<!-- ============ Aufgabe 3 ============ -->
+<section id="a3" class="aufgabe">
+  <div>
+    <p class="kicker">Aufgabe 3 · ca. 6 Minuten</p>
+    <h2>Trainiert C im Traum, damit er im echten Spiel lange überlebt</h2>
+    <p class="lead klein">V und M sind fertig trainiert. Ihr stellt τ ein, und C lernt live nur im Traum von M. Danach wird C im Traum getestet, daneben steht, wie ein bei diesem τ trainiertes C im echten VizDoom abgeschnitten hat. Findet das τ, bei dem C im echten Spiel am längsten überlebt.</p>
+  </div>
+
+  <div class="zeile">
+    <div class="steuerung">
+      <label for="tau" class="regler-kopf">Temperatur τ <span id="tau-wert">1,0</span></label>
+      <input id="tau" type="range" min="0" max="4" step="1" value="2">
+      <div class="regler-enden"><span>vorhersehbar</span><span>zufällig</span></div>
+      <button id="trainieren" class="knopf gross" type="button" disabled>C im Traum trainieren</button>
+      <p id="train-status" class="klein-text">Noch nicht trainiert.</p>
+    </div>
+    <div class="feld kurve-feld">
+      <p class="beschriftung">Lernkurve: So lange überlebt C im Traum, Trainingsrunde für Trainingsrunde (Durchschnitt)</p>
+      <div id="kurve" class="kurve" aria-label="Lernkurve"></div>
+      <div class="kurve-achse"><span>Runde 1</span><span id="kurve-ende">Runde 20</span></div>
+    </div>
+  </div>
+
+  <div class="tests">
+    <div class="feld test">
+      <p class="test-titel">Test im Traum</p>
+      <canvas id="traum-bild" width="64" height="64" class="gross-bild" aria-label="Traum von M"></canvas>
+      <p class="klein-text">überlebt <span id="traum-schritte" class="wert">–</span> von max. <span id="traum-max">300</span> Zeitschritten</p>
+      <button id="traum-nochmal" class="knopf zweit" type="button" disabled>Test im Traum wiederholen</button>
+    </div>
+    <div class="feld test echt">
+      <p class="test-titel">Im echten VizDoom</p>
+      <div id="echt-medium" class="gross-bild leer">Noch keine Aufnahme</div>
+      <p class="klein-text">überlebt <span id="echt-schritte" class="wert">–</span> Zeitschritte</p>
+      <p id="echt-hinweis" class="mini"></p>
+    </div>
+  </div>
+
+  <div class="feld">
+    <p class="beschriftung">Eure Versuche</p>
+    <div class="tabelle-box">
+      <table>
+        <thead><tr><th>τ</th><th>im Traum</th><th>im echten VizDoom</th></tr></thead>
+        <tbody id="versuche"><tr><td colspan="3" class="leer-zeile">Noch keine Versuche.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="fragen">
+    <p class="kicker">Eure Fragen</p>
+    <p>Bei welchem τ überlebt C im echten Spiel am längsten?</p>
+    <p>Warum ist das nicht das τ, bei dem C im Traum am längsten überlebt?</p>
+  </div>
+</section>
+
+<footer class="fuss">
+  <p>Nach D. Ha und J. Schmidhuber, „World Models“, 2018 · eigenes, stark verkleinertes Modell (z = 32, LSTM mit 256 Einheiten, einfache Evolutionsstrategie statt CMA-ES)</p>
+  <p>Spielbilder: VizDoom mit Freedoom-Grafiken · <a href="[GITHUB-LINK]">Code und Lizenzen auf GitHub</a> · [NAMEN] · AI &amp; Computer Vision meets Creation · HSD</p>
+</footer>
+
+</main>
+<script src="js/kern.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
